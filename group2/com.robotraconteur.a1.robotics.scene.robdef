@@ -1,4 +1,4 @@
-service com.robotraconteur.robotics.scene
+service com.robotraconteur.a1.robotics.scene
 
 stdver 0.10
 
