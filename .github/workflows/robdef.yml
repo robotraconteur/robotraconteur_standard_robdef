@@ -1,0 +1,53 @@
+name: Check service definitions
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Repository and ref providing grammar/robdef_check.py
+  STANDARDS_REPOSITORY: robotraconteur/robotraconteur_standards
+  STANDARDS_REF: master
+
+jobs:
+  grammar:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        path: robotraconteur_standard_robdef
+
+    - uses: actions/checkout@v4
+      with:
+        repository: ${{ env.STANDARDS_REPOSITORY }}
+        ref: ${{ env.STANDARDS_REF }}
+        path: robotraconteur_standards
+
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install dependencies
+      run: pip install -r robotraconteur_standards/grammar/requirements.txt
+
+    - name: Check grammar
+      run: python robotraconteur_standards/grammar/robdef_check.py robotraconteur_standard_robdef
+
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install dependencies
+      run: pip install robotraconteur
+
+    - name: Verify with reference parser
+      run: python tools/verify_robdefs.py
