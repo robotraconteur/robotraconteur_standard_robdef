@@ -83,9 +83,9 @@ object Signal
     implements IsochDevice
     property SignalInfo signal_info [readonly,nolock]
     wire varvalue signal_value [readonly]
-    wire varvalue signal_command [writeonly]
+    wire varvalue signal_command [writeonly,actuates]
     wire double[] signal_value_vec [readonly]
-    wire double[] signal_command_vec [writeonly]
+    wire double[] signal_command_vec [writeonly,actuates]
     property IsochInfo isoch_info [readonly,nolock]
     property uint32 isoch_downsample [perclient]
 end

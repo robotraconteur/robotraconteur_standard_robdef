@@ -182,7 +182,7 @@ The `SignalGroupInfo` structure is used to provide information about a signal gr
 
     The value of the signal.
 
-- `wire varvalue signal_command [writeonly]`
+- `wire varvalue signal_command [writeonly,actuates]`
 
     The command sent to the signal.
 
@@ -190,7 +190,7 @@ The `SignalGroupInfo` structure is used to provide information about a signal gr
 
     The value of the signal as a vector.
 
-- `wire double[] signal_command_vec [writeonly]`
+- `wire double[] signal_command_vec [writeonly,actuates]`
 
     The command sent to the signal as a vector.
 

@@ -223,35 +223,35 @@ object Robot
     implements IsochDevice
     property DeviceInfo device_info [readonly,nolock]
     property RobotInfo robot_info [readonly,nolock]
-    property RobotCommandMode command_mode [nolockread]
+    property RobotCommandMode command_mode [nolockread,influences]
     property RobotOperationalMode operational_mode [readonly, nolock]
     property RobotControllerState controller_state [readonly, nolock]
     property EventLogMessage{list} current_errors [readonly, nolock]
     function void halt() [urgent]
-    function void enable()
+    function void enable() [influences]
     function void disable() [urgent]
-    function void reset_errors()
-    property double speed_ratio
-    function void jog_freespace(double[] joint_position, double[] max_velocity, bool wait)
-    function void jog_joint(double[] joint_velocity, double timeout, bool wait)
-    function void jog_cartesian(SpatialVelocity{int32} max_velocity, double timeout, bool wait)
-    function TrajectoryStatus{generator} execute_trajectory(JointTrajectory trajectory)
+    function void reset_errors() [influences]
+    property double speed_ratio [influences]
+    function void jog_freespace(double[] joint_position, double[] max_velocity, bool wait) [actuates]
+    function void jog_joint(double[] joint_velocity, double timeout, bool wait) [actuates]
+    function void jog_cartesian(SpatialVelocity{int32} max_velocity, double timeout, bool wait) [actuates]
+    function TrajectoryStatus{generator} execute_trajectory(JointTrajectory trajectory) [actuates]
     wire RobotState robot_state [readonly,nolock]
     wire AdvancedRobotState advanced_robot_state [readonly,nolock]
     pipe RobotStateSensorData robot_state_sensor_data [readonly,nolock]
     property IsochInfo isoch_info [readonly,nolock]
     property uint32 isoch_downsample [perclient]
     wire DeviceTime device_clock_now [readonly,nolock]
-    wire RobotJointCommand position_command [writeonly]
-    wire RobotJointCommand velocity_command [writeonly]
-    function ActionStatusCode{generator} home()
+    wire RobotJointCommand position_command [writeonly,actuates]
+    wire RobotJointCommand velocity_command [writeonly,actuates]
+    function ActionStatusCode{generator} home() [actuates]
     function double[] getf_signal(string signal_name)
-    function void setf_signal(string signal_name, double[] value)
-    function void tool_attached(int32 chain, ToolInfo tool)
-    function void tool_detached(int32 chain, string tool_name)
+    function void setf_signal(string signal_name, double[] value) [actuates]
+    function void tool_attached(int32 chain, ToolInfo tool) [influences]
+    function void tool_detached(int32 chain, string tool_name) [influences]
     event tool_changed(int32 chain, string tool_name)
-    function void payload_attached(int32 chain, PayloadInfo payload, Pose pose)
-    function void payload_detached(int32 chain, string payload_name)
+    function void payload_attached(int32 chain, PayloadInfo payload, Pose pose) [influences]
+    function void payload_detached(int32 chain, string payload_name) [influences]
     event payload_changed(int32 chain, string payload_name)
     function varvalue getf_param(string param_name)
     function void setf_param(string param_name, varvalue value)
