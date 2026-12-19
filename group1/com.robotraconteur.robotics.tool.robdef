@@ -112,10 +112,10 @@ object Tool
     implements IsochDevice
     property DeviceInfo device_info [readonly,nolock]
     property ToolInfo tool_info [readonly,nolock]
-    function void open()
-    function void close()
+    function void open() [actuates]
+    function void close() [actuates]
     function void halt() [urgent]
-    function void setf_command(double command)
+    function void setf_command(double command) [actuates]
     wire ToolState tool_state [readonly,nolock]
     pipe ToolStateSensorData tool_state_sensor_data [readonly,nolock]
     property IsochInfo isoch_info [readonly,nolock]
@@ -123,8 +123,8 @@ object Tool
     wire DeviceTime device_clock_now [readonly,nolock]
     function varvalue getf_param(string param_name)
     function void setf_param(string param_name, varvalue value)
-    function void enable()
+    function void enable() [influences]
     function void disable() [urgent]
-    function void reset_errors()
-    function void home()
+    function void reset_errors() [influences]
+    function void home() [actuates]
 end

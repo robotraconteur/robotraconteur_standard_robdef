@@ -484,7 +484,7 @@ The `Robot` object implements several interfaces and provides properties, functi
 
     Provides information about the robot.
 
-- `property RobotCommandMode command_mode [nolockread]`
+- `property RobotCommandMode command_mode [nolockread,influences]`
 
     Gets or sets the command mode of the robot.
 
@@ -500,7 +500,7 @@ The `Robot` object implements several interfaces and provides properties, functi
 
     Gets the current error messages associated with the robot.
 
-- `property double speed_ratio`
+- `property double speed_ratio [influences]`
 
     Gets or sets the speed ratio of the robot.
 
@@ -518,7 +518,7 @@ The `Robot` object implements several interfaces and provides properties, functi
 
     Halts the robot's motion immediately.
 
-- `function void enable()`
+- `function void enable() [influences]`
 
     Enables the robot for operation.
 
@@ -526,38 +526,38 @@ The `Robot` object implements several interfaces and provides properties, functi
 
     Disables the robot and prevents further operation.
 
-- `function void reset_errors()`
+- `function void reset_errors() [influences]`
 
     Resets the robot's error state.
 
-- `function void jog_freespace(double[] joint_position, double[] max_velocity, bool wait)`
+- `function void jog_freespace(double[] joint_position, double[] max_velocity, bool wait) [actuates]`
 
     Jogs the robot's joints in free space to the specified joint positions.
     - `joint_position`: The target joint positions.
     - `max_velocity`: The maximum joint velocities allowed during the jog.
     - `wait`: Specifies whether to wait until the jog is complete before returning.
 
-- `function void jog_joint(double[] joint_velocity, double timeout, bool wait)`
+- `function void jog_joint(double[] joint_velocity, double timeout, bool wait) [actuates]`
 
     Jogs the robot's joints at the specified joint velocities.
     - `joint_velocity`: The target joint velocities.
     - `timeout`: The maximum time allowed for the jog.
     - `wait`: Specifies whether to wait until the jog is complete before returning.
 
-- `function void jog_cartesian(SpatialVelocity{int32} max_velocity, double timeout, bool wait)`
+- `function void jog_cartesian(SpatialVelocity{int32} max_velocity, double timeout, bool wait) [actuates]`
 
     Jogs the robot's end-effector in Cartesian space at the specified maximum velocities.
     - `max_velocity`: The maximum Cartesian velocities allowed during the jog.
     - `timeout`: The maximum time allowed for the jog.
     - `wait`: Specifies whether to wait until the jog is complete before returning.
 
-- `function TrajectoryStatus{generator} execute_trajectory(JointTrajectory trajectory)`
+- `function TrajectoryStatus{generator} execute_trajectory(JointTrajectory trajectory) [actuates]`
 
     Executes a joint trajectory on the robot.
     - `trajectory`: The joint trajectory to execute.
     - Returns: A generator that provides the trajectory execution status.
 
-- `function ActionStatusCode{generator} home()`
+- `function ActionStatusCode{generator} home() [actuates]`
 
     Homes the robot, returning the status of the home operation.
     - Returns: A generator that provides the status of the home operation.
@@ -568,32 +568,32 @@ The `Robot` object implements several interfaces and provides properties, functi
     - `signal_name`: The name of the signal to get.
     - Returns: The value of the signal.
 
-- `function void setf_signal(string signal_name, double[] value)`
+- `function void setf_signal(string signal_name, double[] value) [actuates]`
 
     Sets the value of a signal associated with the robot.
     - `signal_name`: The name of the signal to set.
     - `value`: The value to set the signal to.
 
-- `function void tool_attached(int32 chain, ToolInfo tool)`
+- `function void tool_attached(int32 chain, ToolInfo tool) [influences]`
 
     Attaches a tool to the specified chain of the robot.
     - `chain`: The chain to which the tool will be attached.
     - `tool`: Information about the tool being attached.
 
-- `function void tool_detached(int32 chain, string tool_name)`
+- `function void tool_detached(int32 chain, string tool_name) [influences]`
 
     Detaches the tool with the specified name from the specified chain of the robot.
     - `chain`: The chain from which the tool will be detached.
     - `tool_name`: The name of the tool to detach.
 
-- `function void payload_attached(int32 chain, PayloadInfo payload, Pose pose)`
+- `function void payload_attached(int32 chain, PayloadInfo payload, Pose pose) [influences]`
 
     Attaches a payload to the specified chain of the robot.
     - `chain`: The chain to which the payload will be attached.
     - `payload`: Information about the payload being attached.
     - `pose`: The pose of the payload relative to the robot.
 
-- `function void payload_detached(int32 chain, string payload_name)`
+- `function void payload_detached(int32 chain, string payload_name) [influences]`
 
     Detaches the payload with the specified name from the specified chain of the robot.
     - `chain`: The chain from which the payload will be detached.
@@ -625,11 +625,11 @@ The `Robot` object implements several interfaces and provides properties, functi
 
     Represents the current device time.
 
-- `wire RobotJointCommand position_command [writeonly]`
+- `wire RobotJointCommand position_command [writeonly,actuates]`
 
     Sends joint position commands to the robot.
 
-- `wire RobotJointCommand velocity_command [writeonly]`
+- `wire RobotJointCommand velocity_command [writeonly,actuates]`
 
     Sends joint velocity commands to the robot.
 

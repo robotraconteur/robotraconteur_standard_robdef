@@ -255,11 +255,11 @@ This structure combines the sensor data header and the tool state information, p
 
 ### Functions
 
-- `function void open()`
+- `function void open() [actuates]`
 
     Opens the tool.
 
-- `function void close()`
+- `function void close() [actuates]`
 
     Closes the tool.
 
@@ -267,7 +267,7 @@ This structure combines the sensor data header and the tool state information, p
 
     Halts the tool immediately.
 
-- `function void setf_command(double command)`
+- `function void setf_command(double command) [actuates]`
 
     Sets the command value of the tool.
     - `command`: The command value to set.
@@ -286,7 +286,7 @@ This structure combines the sensor data header and the tool state information, p
     - `param_name`: The name of the parameter.
     - `value`: The value to set.
 
-- `function void enable()`
+- `function void enable() [influences]`
 
     Enables the tool.
 
@@ -294,11 +294,11 @@ This structure combines the sensor data header and the tool state information, p
 
     Disables the tool immediately.
 
-- `function void reset_errors()`
+- `function void reset_errors() [influences]`
 
     Resets the errors of the tool.
 
-- `function void home()`
+- `function void home() [actuates]`
 
     Initiates the homing process for the tool.
 

@@ -159,7 +159,7 @@ property of the `Actuator` object.
 
     Provides information about the actuator.
 
-- `property ActuatorMode actuator_mode [nolockread]`
+- `property ActuatorMode actuator_mode [nolockread,influences]`
 
     Get or set the operating mode of the actuator.
 
@@ -179,7 +179,7 @@ property of the `Actuator` object.
 
 ### Wires
 
-- `wire double[] actuator_command [writeonly]`
+- `wire double[] actuator_command [writeonly,actuates]`
 
     The actuator command in the units specified by `actuator_info.command_units`. These are normally SI units.
 

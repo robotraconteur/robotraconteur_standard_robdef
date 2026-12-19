@@ -285,7 +285,7 @@ The `Servo` object represents a servo device.
 
     Information about the servo.
 
-- `property ServoMode mode [nolockread]`
+- `property ServoMode mode [nolockread,influences]`
 
     The current mode of operation of the servo.
 
@@ -311,15 +311,15 @@ The `Servo` object represents a servo device.
 
     The state of the servo.
 
-- `wire ServoCommand position_command [writeonly]`
+- `wire ServoCommand position_command [writeonly,actuates]`
 
     Command to set the position of the servo.
 
-- `wire ServoCommand velocity_command [writeonly]`
+- `wire ServoCommand velocity_command [writeonly,actuates]`
 
     Command to set the velocity of the servo.
 
-- `wire ServoCommand effort_command [writeonly]`
+- `wire ServoCommand effort_command [writeonly,actuates]`
 
     Command to set the effort of the servo.
 
@@ -339,7 +339,7 @@ The `Servo` object represents a servo device.
 
     Halts the operation of the servo.
 
-- `function void trapezoidal_move(double[] target_pos, double[] target_vel, double[] vel, double[] accel)`
+- `function void trapezoidal_move(double[] target_pos, double[] target_vel, double[] vel, double[] accel) [actuates]`
 
     Performs a trapezoidal move to the specified target positions and velocities, using the given velocity and acceleration limits.
 
@@ -355,7 +355,7 @@ The `Servo` object represents a servo device.
 
     Gets the value of a signal specified by its name.
 
-- `function void setf_signal(string signal_name, varvalue value)`
+- `function void setf_signal(string signal_name, varvalue value) [actuates]`
 
     Sets the value of a signal specified by its name.
 

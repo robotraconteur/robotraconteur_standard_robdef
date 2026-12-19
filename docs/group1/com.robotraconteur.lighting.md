@@ -51,7 +51,7 @@ The `LightInfo` structure is used to provide information about a light. It is re
 
     Provides information about the light.
 
-- `property bool on_off`
+- `property bool on_off [actuates]`
 
     Indicates whether the light is turned on (`true`) or off (`false`).
 
@@ -71,11 +71,11 @@ The `LightInfo` structure is used to provide information about a light. It is re
 
     Provides information about the light.
 
-- `property bool on_off`
+- `property bool on_off [actuates]`
 
     Indicates whether the light is turned on (`true`) or off (`false`).
 
-- `property double intensity`
+- `property double intensity [actuates]`
 
     The intensity of the light, ranging from 0.0 to 1.0.
 
@@ -96,14 +96,14 @@ The `LightInfo` structure is used to provide information about a light. It is re
 
     Provides information about the light.
 
-- `property bool on_off`
+- `property bool on_off [actuates]`
 
     Indicates whether the light is turned on (`true`) or off (`false`).
 
-- `property double intensity`
+- `property double intensity [actuates]`
 
     The intensity of the light, ranging from 0.0 to 1.0.
 
-- `property ColorRGBA color`
+- `property ColorRGBA color [actuates]`
 
     The color of the light represented in RGBA format.
