@@ -16,12 +16,14 @@ struct LightInfo
 end
 
 object Light
+    implements Device
     property DeviceInfo device_info [readonly,nolock]
     property LightInfo light_info [readonly,nolock]
     property bool on_off [actuates]
 end
 
 object DimmableLight
+    implements Device
     implements Light
     property DeviceInfo device_info [readonly,nolock]
     property LightInfo light_info [readonly,nolock]
@@ -31,6 +33,7 @@ object DimmableLight
 end
 
 object ColorTunableLight
+    implements Device
     implements Light
     implements DimmableLight
     property DeviceInfo device_info [readonly,nolock]
