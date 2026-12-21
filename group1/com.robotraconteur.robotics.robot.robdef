@@ -213,7 +213,7 @@ struct RobotJointCommand
     field uint64 seqno
     field uint64 state_seqno
     field double[] command
-    # Use JointUnits values
+    # Use JointPositionUnits or JointVelocityUnits values
     field uint8[] units
 end
 
