@@ -6,7 +6,6 @@ import com.robotraconteur.identifier
 import com.robotraconteur.datatype
 import com.robotraconteur.device
 import com.robotraconteur.units
-import com.robotraconteur.device
 import com.robotraconteur.device.isoch
 import com.robotraconteur.datetime
 
