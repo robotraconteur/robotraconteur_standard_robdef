@@ -114,7 +114,7 @@ object Tool
     property ToolInfo tool_info [readonly,nolock]
     function void open() [actuates]
     function void close() [actuates]
-    function void halt() [urgent]
+    function void halt() [urgent,nolock]
     function void setf_command(double command) [actuates]
     wire ToolState tool_state [readonly,nolock]
     pipe ToolStateSensorData tool_state_sensor_data [readonly,nolock]
@@ -124,7 +124,7 @@ object Tool
     function varvalue getf_param(string param_name)
     function void setf_param(string param_name, varvalue value)
     function void enable() [influences]
-    function void disable() [urgent]
+    function void disable() [urgent,nolock]
     function void reset_errors() [influences]
     function void home() [actuates]
 end
