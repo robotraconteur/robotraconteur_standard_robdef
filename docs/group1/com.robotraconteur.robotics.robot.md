@@ -514,7 +514,7 @@ The `Robot` object implements several interfaces and provides properties, functi
 
 ### Functions
 
-- `function void halt() [urgent]`
+- `function void halt() [urgent,nolock]`
 
     Halts the robot's motion immediately.
 
@@ -522,7 +522,7 @@ The `Robot` object implements several interfaces and provides properties, functi
 
     Enables the robot for operation.
 
-- `function void disable() [urgent]`
+- `function void disable() [urgent,nolock]`
 
     Disables the robot and prevents further operation.
 

@@ -263,7 +263,7 @@ This structure combines the sensor data header and the tool state information, p
 
     Closes the tool.
 
-- `function void halt() [urgent]`
+- `function void halt() [urgent,nolock]`
 
     Halts the tool immediately.
 
@@ -290,7 +290,7 @@ This structure combines the sensor data header and the tool state information, p
 
     Enables the tool.
 
-- `function void disable() [urgent]`
+- `function void disable() [urgent,nolock]`
 
     Disables the tool immediately.
 
